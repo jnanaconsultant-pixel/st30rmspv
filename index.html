@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST30 Leadership Assessment - Supervisor & Regional Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.35s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .likert-btn.selected {
+      background-color: #1e40af;
+      color: #ffffff;
+      border-color: #1e40af;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-700 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+          ST30
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">ST30 Leadership Assessment</h1>
+          <p class="text-xs text-slate-500">Pemetaan Gaya Kepemimpinan & Kerja Produktif</p>
+        </div>
+      </div>
+      <div id="progress-badge" class="hidden text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full border border-blue-200">
+        0 / 30 Terjawab
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div id="progress-container" class="hidden w-full bg-slate-100 h-1.5">
+      <div id="progress-bar" class="bg-blue-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- 1. INTRO SCREEN -->
+    <section id="intro-screen" class="fade-in max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-5">
+          <span>Khusus Peserta Training Usia 30–60 Tahun</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 leading-snug">
+          Kenali Gaya Memimpin & Bekerja yang Paling Produktif untuk Saya
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base">
+          Kuis reflektif ini diadaptasi dari konsep <strong>30 Strength Typology (ST30)</strong> untuk membantu para <strong>Supervisor</strong> dan <strong>Regional Manager</strong> menemukan peran kerja yang paling alami, memetakan gaya kepemimpinan, serta mengetahui cara menyiasati tugas yang menguras energi.
+        </p>
+
+        <!-- Form Identitas Singkat -->
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-6 space-y-4">
+          <div>
+            <label for="user-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+            <input id="user-name" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="user-role" class="block text-sm font-semibold text-slate-700 mb-1.5">Jabatan Saat Ini</label>
+              <select id="user-role" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white text-sm">
+                <option value="Supervisor">Supervisor</option>
+                <option value="Regional Manager">Regional Manager</option>
+              </select>
+            </div>
+            <div>
+              <label for="user-age" class="block text-sm font-semibold text-slate-700 mb-1.5">Rentang Usia</label>
+              <select id="user-age" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white text-sm">
+                <option value="30–39 tahun">30–39 tahun</option>
+                <option value="40–49 tahun">40–49 tahun</option>
+                <option value="50–60 tahun">50–60 tahun</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panduan Pengisian -->
+        <div class="mb-8">
+          <h3 class="text-sm font-bold text-slate-800 mb-2">Petunjuk Singkat:</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+            <li>Ada <strong>30 pernyataan singkat</strong> yang menggambarkan aktivitas kerja saya sehari-hari.</li>
+            <li>Pilih <strong>1 dari 4 pilihan</strong> sesuai kondisi saya yang sebenarnya (tidak ada jawaban benar atau salah).</li>
+            <li>Jawablah secara spontan dan jujur agar hasil analisis akurat.</li>
+          </ul>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-base">
+          Mulai Kuis ST30
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <!-- Info Klaster Saat Ini -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <span id="cluster-pill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+              Klaster 1 dari 8
+            </span>
+            <h2 id="cluster-title" class="text-xl font-bold text-slate-900 mt-1.5">Headman (Pimpin)</h2>
+          </div>
+          <p id="page-indicator" class="text-sm font-medium text-slate-500">Halaman 1 / 8</p>
+        </div>
+
+        <!-- Daftar Pertanyaan per Klaster -->
+        <div id="questions-container" class="space-y-6"></div>
+
+        <!-- Pesan Validasi -->
+        <div id="validation-msg" class="hidden mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-medium">
+          Mohon jawab semua pernyataan di halaman ini sebelum melanjutkan.
+        </div>
+
+        <!-- Navigasi -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="prev-btn" onclick="prevPage()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition text-sm">
+            ← Sebelumnya
+          </button>
+          <button id="next-btn" onclick="nextPage()" class="px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold shadow-sm transition text-sm">
+            Selanjutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULT SCREEN -->
+    <section id="result-screen" class="hidden fade-in space-y-6">
+      <!-- Banner Hasil -->
+      <div class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-blue-200 text-xs font-semibold uppercase tracking-wider mb-1">Laporan Profil ST30 Leadership</p>
+            <h2 id="res-name" class="text-2xl sm:text-3xl font-extrabold">Nama Peserta</h2>
+            <p id="res-meta" class="text-blue-100 text-sm mt-1">Jabatan • Rentang Usia</p>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/20 transition">
+              Cetak / PDF
+            </button>
+            <button onclick="restartQuiz()" class="px-4 py-2 rounded-xl bg-white text-blue-900 hover:bg-blue-50 text-sm font-semibold transition">
+              Ulangi Kuis
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-white/15 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white/10 rounded-2xl p-4">
+            <p class="text-xs text-blue-200 font-semibold uppercase mb-1">Gaya Kepemimpinan Dominan Saya</p>
+            <h3 id="res-leadership-style" class="text-lg font-bold text-white">-</h3>
+            <p id="res-leadership-desc" class="text-sm text-blue-100 mt-1.5 leading-relaxed">-</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4">
+            <p class="text-xs text-blue-200 font-semibold uppercase mb-1">Gaya Bekerja Paling Produktif</p>
+            <h3 id="res-work-style" class="text-lg font-bold text-white">-</h3>
+            <p id="res-work-desc" class="text-sm text-blue-100 mt-1.5 leading-relaxed">-</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi Diagram 8 Klaster ST30 Pro -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Peta 8 Klaster Kekuatan (ST30 Pro)</h3>
+            <p class="text-sm text-slate-500">Ilustrasi peta kekuatan saya pada 30 tipe peran dalam 8 klaster utama.</p>
+          </div>
+          <!-- Legenda Warna -->
+          <div class="flex flex-wrap gap-3 text-xs font-medium">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-600"></span> Utama (4)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400"></span> Pendukung (3)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-300"></span> Keterbatasan (2)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-900"></span> Lemah (1)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- SVG Diagram 8 Klaster -->
+          <div class="lg:col-span-7 flex justify-center">
+            <svg id="st30-diagram" viewBox="0 0 600 600" class="w-full max-w-[460px] h-auto select-none">
+              <!-- Diisi oleh JavaScript -->
+            </svg>
+          </div>
+          <!-- Ringkasan Skor 8 Klaster -->
+          <div class="lg:col-span-5 space-y-3" id="cluster-bars">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Analisis: Dipertahankan, Ditingkatkan, Disiasati -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Dipertahankan -->
+        <div class="bg-white rounded-3xl shadow-sm border border-emerald-200 p-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">
+            ✓
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-1">Yang Harus Dipertahankan</h3>
+          <p class="text-xs text-emerald-700 font-medium mb-3">Kekuatan utama saya (Skor Tertinggi)</p>
+          <div id="list-keep" class="space-y-3 text-sm text-slate-600"></div>
+        </div>
+
+        <!-- Ditingkatkan -->
+        <div class="bg-white rounded-3xl shadow-sm border border-amber-200 p-6">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">
+            ↑
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-1">Yang Perlu Ditingkatkan</h3>
+          <p class="text-xs text-amber-700 font-medium mb-3">Potensi pendukung yang siap diasah</p>
+          <div id="list-improve" class="space-y-3 text-sm text-slate-600"></div>
+        </div>
+
+        <!-- Disiasati -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-300 p-6">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-lg mb-3">
+            ⚡
+          </div>
+          <h3 class="text-base font-bold text-slate-900 mb-1">Yang Harus Disiasati</h3>
+          <p class="text-xs text-slate-600 font-medium mb-3">Area yang menguras energi (Delegasi / Sistem)</p>
+          <div id="list-mitigate" class="space-y-3 text-sm text-slate-600"></div>
+        </div>
+      </div>
+
+      <!-- Catatan Penutup -->
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-sm text-blue-900 leading-relaxed">
+        <strong>Catatan Penting:</strong> Hasil ST30 ini adalah <em>peta awal</em> untuk mengenali kecenderungan peran yang membuat saya merasa berenergi dan produktif. Fokuslah mengembangkan kekuatan utama saya, dan siasati area lemah dengan bantuan <strong>sistem, alat kerja, atau kolaborasi tim</strong>—karena seorang pemimpin hebat tidak harus bisa mengerjakan semuanya sendirian.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Data 8 Klaster ST30 Pro & 30 Pernyataan (Gaya bahasa "Saya", sederhana & relevan SPV/RM)
+    const clusters = [
+      {
+        code: "H", name: "Headman (Pimpin)", color: "#2563eb", bg: "#eff6ff",
+        items: [
+          { code: "ARR", name: "Arranger", q: "Saya senang mengatur pembagian tugas tim, jadwal, dan sumber daya agar operasional berjalan rapi dan efisien." },
+          { code: "CMD", name: "Commander", q: "Saya berani mengambil keputusan tegas dan langsung mengambil kendali saat situasi di lapangan mulai tidak terkendali." },
+          { code: "MED", name: "Mediator", q: "Saya tenang saat menjadi penengah untuk mendamaikan dua anggota tim atau pihak yang sedang berselisih." },
+          { code: "SEL", name: "Seller", q: "Saya mudah meyakinkan orang lain (tim, manajemen gedung, atau pelanggan) agar setuju dengan usulan atau promo saya." },
+          { code: "SLC", name: "Selector", q: "Saya peka melihat keunikan setiap karyawan sehingga tahu siapa yang paling cocok menempati posisi atau tugas tertentu." }
+        ]
+      },
+      {
+        code: "N", name: "Networking (Rangkul)", color: "#0d9488", bg: "#f0fdfa",
+        items: [
+          { code: "AMB", name: "Ambassador", q: "Saya senang mewakili perusahaan untuk menjalin hubungan baik dengan pihak luar, seperti pengelola gedung atau rekanan." },
+          { code: "COM", name: "Communicator", q: "Saya nyaman menyampaikan briefing, presentasi, atau arahan secara lisan dengan bahasa yang jelas dan menarik." },
+          { code: "EDU", name: "Educator", q: "Saya bersemangat saat mengajar, melatih, dan membimbing bawahan agar keterampilan kerjanya terus meningkat." },
+          { code: "MOT", name: "Motivator", q: "Saya suka memberi semangat, dorongan, dan inspirasi kepada tim agar mereka kembali berenergi mengejar target." }
+        ]
+      },
+      {
+        code: "S", name: "Servicing (Layani)", color: "#7c3aed", bg: "#f5f3ff",
+        items: [
+          { code: "CAR", name: "Caretaker", q: "Saya cepat merasa peduli dan ingin membantu saat melihat rekan kerja atau pelanggan sedang kesusahan atau kelelahan." },
+          { code: "SER", name: "Server", q: "Saya merasa puas bisa melayani kebutuhan pelanggan maupun mendukung kebutuhan tim saya dengan tulus." }
+        ]
+      },
+      {
+        code: "Gi", name: "Generating Idea (Cipta)", color: "#db2777", bg: "#fdf2f8",
+        items: [
+          { code: "DES", name: "Designer", q: "Saya suka merancang tata letak (layout) mesin, alur kerja, atau tampilan area agar terlihat menarik dan fungsional." },
+          { code: "CRE", name: "Creator", q: "Saya sering memunculkan ide-ide segar atau cara baru untuk membuat operasional dan promo di lokasi lebih ramai." },
+          { code: "SYN", name: "Synthesizer", q: "Saya senang menggabungkan beberapa masukan atau data berbeda menjadi satu konsep kerja baru yang lebih efektif." },
+          { code: "MAR", name: "Marketer", q: "Saya antusias merencanakan strategi promosi atau event agar layanan dan permainan kita makin dikenal pelanggan." },
+          { code: "STR", name: "Strategist", q: "Saya mampu memilih jalan atau langkah terbaik untuk mencapai target area dengan mempertimbangkan berbagai pilihan." },
+          { code: "VIS", name: "Visionary", q: "Saya suka membayangkan perkembangan area dan tim saya jauh ke depan serta menyusun arah tujuan jangka panjang." }
+        ]
+      },
+      {
+        code: "Te", name: "Technical (Wujudkan)", color: "#dc2626", bg: "#fef2f2",
+        items: [
+          { code: "OPE", name: "Operator", q: "Saya tekun dan telaten saat mengoperasikan, mengecek, atau memastikan mesin dan peralatan kerja berjalan normal." },
+          { code: "DIS", name: "Distributor", q: "Saya sigap mengatur dan memastikan ketersediaan stok barang, hadiah, kartu, atau tiket tersalurkan tepat waktu." },
+          { code: "SAF", name: "Safekeeper", q: "Saya selalu waspada memeriksa keamanan area, kelistrikan, dan keselamatan pelanggan agar terhindar dari risiko bahaya." },
+          { code: "QCA", name: "Quality Controller", q: "Saya teliti memeriksa kerapian seragam, kebersihan wahana, dan standar mutu kerja agar sesuai dengan aturan SOP." },
+          { code: "PRO", name: "Producer", q: "Saya tipe pekerja keras yang lebih puas jika langsung turun tangan mengeksekusi pekerjaan hingga ada hasil nyata hari ini." }
+        ]
+      },
+      {
+        code: "E", name: "Elementary (Tata)", color: "#ea580c", bg: "#fff7ed",
+        items: [
+          { code: "ADM", name: "Administrator", q: "Saya rapi, teratur, dan teliti dalam menyusun jadwal, mengarsipkan dokumen, serta menyelesaikan laporan harian/bulanan." },
+          { code: "INT", name: "Interpreter", q: "Saya mampu menyederhanakan aturan, laporan angka, atau instruksi yang rumit agar mudah dipahami oleh seluruh kru." },
+          { code: "JOU", name: "Journalist", q: "Saya senang mencatat kejadian penting, mendokumentasikan hasil kunjungan, atau menyusun laporan kronologis dengan rapi." }
+        ]
+      },
+      {
+        code: "R", name: "Reasoning (Selidiki)", color: "#ca8a04", bg: "#fefce8",
+        items: [
+          { code: "EXP", name: "Explorer", q: "Saya selalu ingin tahu dan senang menyelidiki hal baru, misalnya mempelajari cara kerja mesin baru atau tren pelanggan." },
+          { code: "EVA", name: "Evaluator", q: "Saya objektif dan teliti saat menilai kinerja karyawan, mengecek kesesuaian setoran, atau memeriksa kelengkapan ceklis." },
+          { code: "RES", name: "Restorer", q: "Saya tertarik mencari akar masalah saat ada mesin rusak, sistem macet, atau keluhan pelanggan, lalu segera memulihkannya." }
+        ]
+      },
+      {
+        code: "T", name: "Thinking (Hitung)", color: "#16a34a", bg: "#f0fdf4",
+        items: [
+          { code: "TRE", name: "Treasurer", q: "Saya cermat dan teliti dalam menghitung uang pendapatan, memeriksa setoran kasir, serta menjaga ketepatan anggaran." },
+          { code: "ANA", name: "Analyst", q: "Saya menikmati mengolah angka penjualan, membaca laporan perbandingan, dan menemukan pola dari data kinerja area." }
+        ]
+      }
+    ];
+
+    const likertOptions = [
+      { value: 4, label: "Sangat Sesuai" },
+      { value: 3, label: "Sesuai" },
+      { value: 2, label: "Tidak Sesuai" },
+      { value: 1, label: "Sangat Tidak Sesuai" }
+    ];
+
+    let answers = {}; // key: item.code, value: 1..4
+    let currentPage = 0;
+
+    function startQuiz() {
+      const nameInput = document.getElementById('user-name').value.trim();
+      if (!nameInput) {
+        document.getElementById('user-name').focus();
+        document.getElementById('user-name').classList.add('ring-2', 'ring-red-500');
+        return;
+      }
+      document.getElementById('user-name').classList.remove('ring-2', 'ring-red-500');
+      document.getElementById('intro-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      document.getElementById('progress-badge').classList.remove('hidden');
+      document.getElementById('progress-container').classList.remove('hidden');
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+      const total = 30;
+      const done = Object.keys(answers).length;
+      document.getElementById('progress-badge').textContent = `${done} / ${total} Terjawab`;
+      document.getElementById('progress-bar').style.width = `${(done / total) * 100}%`;
+    }
+
+    function renderPage() {
+      const cluster = clusters[currentPage];
+      document.getElementById('cluster-pill').textContent = `Klaster ${currentPage + 1} dari 8`;
+      document.getElementById('cluster-pill').style.backgroundColor = cluster.bg;
+      document.getElementById('cluster-pill').style.color = cluster.color;
+      document.getElementById('cluster-title').textContent = cluster.name;
+      document.getElementById('page-indicator').textContent = `Halaman ${currentPage + 1} / 8`;
+      document.getElementById('validation-msg').classList.add('hidden');
+
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      cluster.items.forEach((item, idx) => {
+        const selectedVal = answers[item.code];
+        const card = document.createElement('div');
+        card.className = 'p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70';
+
+        const qHtml = `
+          <div class="flex items-start gap-3 mb-4">
+            <span class="shrink-0 w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center text-white" style="background:${cluster.color}">${item.code}</span>
+            <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${item.q}</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${likertOptions.map(opt => `
+              <button
+                type="button"
+                onclick="selectAnswer('${item.code}', ${opt.value})"
+                class="likert-btn px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all text-center
+                  ${selectedVal === opt.value
+                    ? 'selected'
+                    : 'bg-white text-slate-700 border-slate-300 hover:border-blue-400 hover:bg-blue-50'}"
+              >
+                <div class="text-base font-extrabold mb-0.5">${opt.value}</div>
+                <div class="text-[11px] leading-tight opacity-90">${opt.label}</div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        card.innerHTML = qHtml;
+        container.appendChild(card);
+      });
+
+      document.getElementById('prev-btn').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = currentPage === clusters.length - 1 ? 'Lihat Hasil Analisis ✓' : 'Selanjutnya →';
+    }
+
+    function selectAnswer(code, val) {
+      answers[code] = val;
+      updateProgress();
+      renderPage();
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextPage() {
+      const cluster = clusters[currentPage];
+      const allAnswered = cluster.items.every(item => answers[item.code] !== undefined);
+      if (!allAnswered) {
+        document.getElementById('validation-msg').classList.remove('hidden');
+        return;
+      }
+
+      if (currentPage < clusters.length - 1) {
+        currentPage++;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResults();
+      }
+    }
+
+    function getColorForScore(score) {
+      if (score === 4) return { fill: "#dc2626", text: "#ffffff", label: "Utama" };
+      if (score === 3) return { fill: "#facc15", text: "#1e293b", label: "Pendukung" };
+      if (score === 2) return { fill: "#e2e8f0", text: "#334155", label: "Keterbatasan" };
+      return { fill: "#0f172a", text: "#ffffff", label: "Lemah" };
+    }
+
+    function showResults() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      const userName = document.getElementById('user-name').value.trim();
+      const userRole = document.getElementById('user-role').value;
+      const userAge = document.getElementById('user-age').value;
+
+      document.getElementById('res-name').textContent = userName;
+      document.getElementById('res-meta').textContent = `${userRole} • Usia ${userAge}`;
+
+      // Hitung rata-rata per klaster
+      const clusterStats = clusters.map(c => {
+        const sum = c.items.reduce((acc, it) => acc + (answers[it.code] || 0), 0);
+        const avg = sum / c.items.length;
+        return { ...c, avg, pct: (avg / 4) * 100 };
+      });
+      const sortedClusters = [...clusterStats].sort((a, b) => b.avg - a.avg);
+      const topCluster = sortedClusters[0];
+      const secondCluster = sortedClusters[1];
+
+      // Mapping Gaya Kepemimpinan
+      const leadershipMap = {
+        H: { title: "Directive & Commanding Leader", desc: "Saya paling efektif memimpin dengan memberi arahan jelas, tegas dalam mengambil keputusan, dan piawai menata pembagian tugas tim." },
+        N: { title: "Coaching & Empowering Leader", desc: "Saya paling efektif memimpin lewat komunikasi hangat, membimbing keterampilan bawahan, dan membangkitkan semangat tim." },
+        S: { title: "Servant & Supportive Leader", desc: "Saya paling efektif memimpin dengan kepedulian tinggi, siap mendukung kebutuhan tim, dan menjaga kenyamanan pelanggan." },
+        Gi: { title: "Visionary & Strategic Leader", desc: "Saya paling efektif memimpin dengan arah masa depan yang jelas, ide-ide kreatif, dan strategi pengembangan area." },
+        Te: { title: "Hands-On Operational Leader", desc: "Saya paling efektif memimpin langsung di lapangan, memberi teladan kerja nyata, serta menjaga kualitas dan keselamatan area." },
+        E: { title: "Structured & Organized Leader", desc: "Saya paling efektif memimpin dengan sistem kerja yang rapi, dokumentasi tertib, dan penjelasan aturan yang mudah dipahami." },
+        R: { title: "Problem-Solving Leader", desc: "Saya paling efektif memimpin dengan kejelian mencari akar masalah, evaluasi objektif, dan solusi cepat di area kerja." },
+        T: { title: "Data-Driven Analytical Leader", desc: "Saya paling efektif memimpin berdasarkan angka, fakta laporan, dan ketelitian dalam mengawasi pendapatan maupun efisiensi biaya." }
+      };
+
+      document.getElementById('res-leadership-style').textContent = leadershipMap[topCluster.code].title;
+      document.getElementById('res-leadership-desc').textContent = leadershipMap[topCluster.code].desc;
+
+      document.getElementById('res-work-style').textContent = `Kombinasi ${topCluster.name.split(' ')[0]} & ${secondCluster.name.split(' ')[0]}`;
+      document.getElementById('res-work-desc').textContent = `Saya bekerja paling produktif saat diberi ruang menjalankan peran di klaster ${topCluster.name} yang didukung oleh aktivitas ${secondCluster.name}.`;
+
+      // Render Bar Skor 8 Klaster
+      const barsContainer = document.getElementById('cluster-bars');
+      barsContainer.innerHTML = sortedClusters.map(c => `
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+            <span class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md text-white flex items-center justify-center text-[10px]" style="background:${c.color}">${c.code}</span>
+              ${c.name}
+            </span>
+            <span class="text-slate-700">${c.avg.toFixed(2)} / 4.00</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2">
+            <div class="h-2 rounded-full transition-all duration-500" style="width:${c.pct}%; background:${c.color}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Diagram SVG 8 Klaster ST30 Pro
+      renderST30Diagram(clusterStats);
+
+      // Kumpulkan semua 30 item dengan skor
+      const allItems = [];
+      clusters.forEach(c => {
+        c.items.forEach(it => allItems.push({ ...it, cluster: c.name, score: answers[it.code] }));
+      });
+
+      const keepItems = allItems.filter(i => i.score === 4).slice(0, 6);
+      const improveItems = allItems.filter(i => i.score === 3).slice(0, 6);
+      const mitigateItems = allItems.filter(i => i.score <= 2).sort((a, b) => a.score - b.score).slice(0, 6);
+
+      document.getElementById('list-keep').innerHTML = keepItems.length
+        ? keepItems.map(i => `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100"><span class="font-bold text-emerald-900">${i.code} - ${i.name}</span><p class="text-xs text-slate-600 mt-0.5">Pertahankan sebagai peran andalan saya dalam memimpin tim.</p></div>`).join('')
+        : `<p class="text-slate-500 text-xs">Belum ada skor 4 yang dipilih. Fokuskan pada area skor 3 tertinggi saya.</p>`;
+
+      document.getElementById('list-improve').innerHTML = improveItems.length
+        ? improveItems.map(i => `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100"><span class="font-bold text-amber-900">${i.code} - ${i.name}</span><p class="text-xs text-slate-600 mt-0.5">Tingkatkan lewat latihan rutin, pengalaman baru, dan umpan balik tim.</p></div>`).join('')
+        : `<p class="text-slate-500 text-xs">Asah keterampilan pendukung secara bertahap sesuai kebutuhan jabatan.</p>`;
+
+      document.getElementById('list-mitigate').innerHTML = mitigateItems.length
+        ? mitigateItems.map(i => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="font-bold text-slate-900">${i.code} - ${i.name}</span><p class="text-xs text-slate-600 mt-0.5">Siasati dengan delegasi ke staf yang kuat di peran ini, atau gunakan ceklis & alat bantu kerja.</p></div>`).join('')
+        : `<p class="text-slate-500 text-xs">Tetap jaga energi agar tidak kelelahan menangani semua peran sendirian.</p>`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderST30Diagram(clusterStats) {
+      const svg = document.getElementById('st30-diagram');
+      const cx = 300, cy = 300;
+      let html = '';
+
+      // Latar belakang lingkaran luar
+      html += `<circle cx="${cx}" cy="${cy}" r="275" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />`;
+      html += `<circle cx="${cx}" cy="${cy}" r="165" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,6" />`;
+
+      // Posisi 8 klaster di lingkaran dalam
+      const angleStep = (Math.PI * 2) / 8;
+      const startAngle = -Math.PI / 2;
+
+      clusterStats.forEach((c, idx) => {
+        const angle = startAngle + idx * angleStep;
+        const innerR = 110;
+        const ix = cx + Math.cos(angle) * innerR;
+        const iy = cy + Math.sin(angle) * innerR;
+
+        // Garis penghubung dari pusat ke klaster
+        html += `<line x1="${cx}" y1="${cy}" x2="${ix}" y2="${iy}" stroke="${c.color}" stroke-width="3" opacity="0.35" />`;
+
+        // Node item-item (30 tipe) di lingkaran luar
+        const itemCount = c.items.length;
+        const arcSpread = angleStep * 0.78;
+        c.items.forEach((item, j) => {
+          const offset = itemCount === 1 ? 0 : (j / (itemCount - 1) - 0.5) * arcSpread;
+          const itemAngle = angle + offset;
+          const outerR = 235;
+          const ox = cx + Math.cos(itemAngle) * outerR;
+          const oy = cy + Math.sin(itemAngle) * outerR;
+
+          const st = getColorForScore(answers[item.code]);
+          html += `<line x1="${ix}" y1="${iy}" x2="${ox}" y2="${oy}" stroke="${c.color}" stroke-width="1.5" opacity="0.25" />`;
+          html += `<circle cx="${ox}" cy="${oy}" r="20" fill="${st.fill}" stroke="#ffffff" stroke-width="2" />`;
+          html += `<text x="${ox}" y="${oy + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="${st.text}">${item.code}</text>`;
+        });
+
+        // Node Klaster
+        html += `<circle cx="${ix}" cy="${iy}" r="28" fill="${c.color}" stroke="#ffffff" stroke-width="3" />`;
+        html += `<text x="${ix}" y="${iy + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">${c.code}</text>`;
+      });
+
+      // Lingkaran Tengah
+      html += `<circle cx="${cx}" cy="${cy}" r="42" fill="#1e3a8a" stroke="#ffffff" stroke-width="4" />`;
+      html += `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">ST30</text>`;
+      html += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" font-weight="600" fill="#bfdbfe">PRO</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function restartQuiz() {
+      answers = {};
+      currentPage = 0;
+      updateProgress();
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('intro-screen').classList.remove('hidden');
+      document.getElementById('progress-badge').classList.add('hidden');
+      document.getElementById('progress-container').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
